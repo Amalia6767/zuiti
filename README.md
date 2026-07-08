@@ -6,6 +6,8 @@
 
 > ZuiTi ("mouthpiece") is an LLM-powered workplace communication assistant: it decodes the subtext of your boss's messages and drafts persona-aware replies. Available as a web app (React) and a WeChat Mini Program.
 
+![嘴替 ZuiTi 首页 — Deep Glass 暗黑玻璃界面](docs/screenshot-home.png)
+
 ## 核心功能
 
 - **📸 语境瞬时提取**：上传微信/钉钉聊天截图，Tesseract OCR 秒级识别文字
