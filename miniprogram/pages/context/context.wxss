@@ -1,0 +1,138 @@
+.page {
+  min-height: 100vh;
+  padding: 32rpx 24rpx 60rpx;
+  background: #050505;
+}
+.container {
+  max-width: 680rpx;
+  margin: 0 auto;
+}
+.section {
+  margin-bottom: 40rpx;
+}
+.label {
+  display: block;
+  font-size: 28rpx;
+  font-weight: 500;
+  color: #94a3b8;
+  margin-bottom: 16rpx;
+}
+.message-box {
+  width: 100%;
+  min-height: 200rpx;
+  padding: 24rpx;
+  background: rgba(0, 0, 0, 0.3);
+  border: 1rpx solid rgba(255, 255, 255, 0.08);
+  border-radius: 16rpx;
+  font-size: 28rpx;
+  color: #e2e8f0;
+  box-sizing: border-box;
+}
+.persona-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 24rpx 28rpx;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1rpx solid rgba(255, 255, 255, 0.08);
+  border-radius: 16rpx;
+}
+.persona-text {
+  font-size: 28rpx;
+  color: #e2e8f0;
+  flex: 1;
+}
+.persona-arrow {
+  font-size: 24rpx;
+  color: #2563EB;
+}
+.btn-large {
+  width: 100%;
+  margin: 0;
+  padding: 32rpx;
+  font-size: 30rpx;
+  background: #2563EB !important;
+  color: #fff !important;
+  border: none !important;
+}
+.error-box {
+  padding: 24rpx;
+  margin-bottom: 24rpx;
+  background: rgba(245, 158, 11, 0.1);
+  border: 1rpx solid rgba(245, 158, 11, 0.3);
+  color: #F59E0B;
+  font-size: 26rpx;
+  border-radius: 16rpx;
+}
+
+.sheet-mask {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0);
+  visibility: hidden;
+  transition: all 0.3s;
+  z-index: 100;
+}
+.sheet-mask.visible {
+  background: rgba(0, 0, 0, 0.6);
+  visibility: visible;
+}
+.sheet {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: #0f172a;
+  border: 1rpx solid rgba(255, 255, 255, 0.08);
+  border-radius: 32rpx 32rpx 0 0;
+  padding: 40rpx 32rpx 80rpx;
+  transform: translateY(100%);
+  transition: transform 0.3s;
+  z-index: 101;
+}
+.sheet.visible {
+  transform: translateY(0);
+}
+.sheet-title {
+  font-size: 32rpx;
+  font-weight: 600;
+  color: #e2e8f0;
+  margin-bottom: 32rpx;
+  text-align: center;
+}
+.sheet-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20rpx;
+  margin-bottom: 32rpx;
+}
+.chip {
+  padding: 20rpx 28rpx;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1rpx solid rgba(255, 255, 255, 0.08);
+  border-radius: 40rpx;
+  font-size: 26rpx;
+  color: #94a3b8;
+}
+.chip.active {
+  background: #2563EB;
+  color: #fff;
+  border-color: #2563EB;
+}
+.sheet-section-label {
+  font-size: 24rpx;
+  color: #64748b;
+  margin-bottom: 12rpx;
+}
+.sheet-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20rpx;
+  margin-bottom: 28rpx;
+}
+.sheet-custom .input-field {
+  margin: 0;
+}

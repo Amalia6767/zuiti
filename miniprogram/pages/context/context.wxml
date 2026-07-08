@@ -1,0 +1,72 @@
+<view class="page">
+  <view class="container">
+    <view class="section">
+      <text class="label">💬 对方发来：</text>
+      <textarea
+        class="message-box"
+        placeholder="OCR 识别区域，支持点击修改"
+        value="{{message}}"
+        bindinput="onMessageInput"
+      />
+    </view>
+
+    <view class="section">
+      <text class="label">🎭 你的回话姿态：</text>
+      <view class="persona-bar" bindtap="onPersonaBarTap">
+        <text class="persona-text">{{personaDisplay || '点击选择回话姿态'}}</text>
+        <text class="persona-arrow">✏️ 切换</text>
+      </view>
+    </view>
+
+    <view class="section">
+      <text class="label">💡 补充背景（可选）：</text>
+      <input
+        class="input-field"
+        placeholder="比如「我已经改了5版了」..."
+        value="{{extraContext}}"
+        bindinput="onExtraInput"
+      />
+    </view>
+
+    <view wx:if="{{error}}" class="error-box">{{error}}</view>
+
+    <button
+      class="btn-primary btn-large"
+      bindtap="onGenerate"
+      disabled="{{loading}}"
+    >{{loading ? '生成中…' : '✨ 生成神回复'}}</button>
+  </view>
+
+  <view class="sheet-mask {{sheetVisible ? 'visible' : ''}}" bindtap="onSheetClose" catchtouchmove="preventTouchMove" />
+  <view class="sheet {{sheetVisible ? 'visible' : ''}}">
+    <view class="sheet-title">选择人设 / 回话姿态</view>
+    <view class="sheet-section-label">默认人设（选一个）</view>
+    <view class="sheet-chips">
+      <view
+        wx:for="{{defaultPersonas}}"
+        wx:key="value"
+        class="chip {{defaultPersona === item.value && tempMode === 'default' && !customPersona ? 'active' : ''}}"
+        data-value="{{item.value}}"
+        bindtap="onDefaultPersonaTap"
+      >{{item.emoji}} {{item.label}}</view>
+    </view>
+    <view class="sheet-section-label">临时姿态（可选，覆盖上面）</view>
+    <view class="sheet-chips">
+      <view
+        wx:for="{{tempModes}}"
+        wx:key="value"
+        class="chip {{tempMode === item.value ? 'active' : ''}}"
+        data-value="{{item.value}}"
+        bindtap="onTempModeTap"
+      >{{item.emoji}} {{item.label}}</view>
+    </view>
+    <view class="sheet-custom">
+      <input
+        class="input-field"
+        placeholder="或自定义：我是项目经理，对方是想赖账的供应商..."
+        value="{{customPersona}}"
+        bindinput="onCustomPersonaInput"
+      />
+    </view>
+  </view>
+</view>

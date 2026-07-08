@@ -1,0 +1,36 @@
+<view class="page">
+  <view class="container">
+    <view class="persona-bar" bindtap="onPersonaTap">
+      <text class="persona-label">当前人设：{{personaDisplay}}</text>
+      <text class="persona-hint">点击重新调整</text>
+    </view>
+
+    <view class="result-section">
+      <view class="result-header">
+        <text class="title">💬 建议回复</text>
+        <text class="copy-btn" wx:if="{{!loading && suggestions}}" bindtap="copyAll">{{copiedIndex === 'all' ? '已复制' : '复制全部'}}</text>
+      </view>
+      <view class="result-loading" wx:if="{{loading}}">
+        <text class="loading-text">生成中…</text>
+      </view>
+      <view class="error-box" wx:if="{{error}}">{{error}}</view>
+      <view class="result-content result-rich" wx:if="{{!loading && bodyHtml}}">
+        <rich-text nodes="{{bodyHtml}}" space="ensp"></rich-text>
+      </view>
+      <view class="think-section" wx:if="{{!loading && thinkBlocks.length > 0}}" bindtap="onThinkTap">
+        <view class="think-header">
+          <text class="think-arrow">{{thinkExpanded ? '▾' : '▸'}}</text>
+          <text class="think-title">思考过程</text>
+          <text class="think-hint">{{thinkExpanded ? '' : '(点击展开)'}}</text>
+        </view>
+        <view class="think-body" wx:if="{{thinkExpanded}}">
+          <block wx:for="{{thinkBlocks}}" wx:key="index">
+            <view class="think-block">
+              <rich-text nodes="{{item.contentHtml}}" space="ensp"></rich-text>
+            </view>
+          </block>
+        </view>
+      </view>
+    </view>
+  </view>
+</view>

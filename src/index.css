@@ -1,0 +1,47 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --void: #050505;
+  --electric: #2563EB;
+  --signal: #F59E0B;
+  --glass-border: rgba(255, 255, 255, 0.08);
+  --glass-bg: rgba(255, 255, 255, 0.03);
+  --glass-card: rgba(255, 255, 255, 0.05);
+}
+
+body {
+  font-family: system-ui, -apple-system, 'Segoe UI', sans-serif;
+  background: var(--void);
+  color: #e2e8f0;
+  min-height: 100vh;
+}
+
+/* Deep Glass cards */
+.glass-card {
+  background: var(--glass-card);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid var(--glass-border);
+}
+
+@layer components {
+  .btn-primary {
+    @apply px-4 py-2.5 rounded-lg font-medium bg-electric-500 text-white hover:bg-electric-600 focus:outline-none focus:ring-2 focus:ring-electric-500/50 focus:ring-offset-2 focus:ring-offset-void transition;
+  }
+  .btn-secondary {
+    @apply px-4 py-2.5 rounded-lg font-medium bg-glass-bg border border-glass-border text-slate-400 hover:text-slate-300 hover:bg-white/5 focus:outline-none focus:ring-2 focus:ring-electric-500/30 transition;
+  }
+  .input-field {
+    @apply w-full rounded-lg border border-glass-border bg-black/20 px-3 py-2.5 text-slate-200 placeholder-slate-500 focus:border-electric-500/50 focus:ring-1 focus:ring-electric-500/30 outline-none transition;
+  }
+}
+
+/* Prose for markdown in dark theme */
+.prose-neutral {
+  --tw-prose-body: #94a3b8;
+  --tw-prose-headings: #e2e8f0;
+  --tw-prose-bold: #e2e8f0;
+  --tw-prose-quotes: #94a3b8;
+}

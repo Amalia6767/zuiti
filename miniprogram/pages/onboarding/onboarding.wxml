@@ -1,0 +1,22 @@
+<view class="page">
+  <view class="container">
+    <view class="header">
+      <text class="title">平时你在职场的人设是？</text>
+      <text class="subtitle">设置一次，之后 90% 的情况都不用动</text>
+    </view>
+    <view class="persona-grid">
+      <view
+        wx:for="{{personas}}"
+        wx:key="value"
+        class="persona-card {{selected === item.value ? 'selected' : ''}}"
+        data-value="{{item.value}}"
+        bindtap="onPersonaTap"
+      >
+        <text class="emoji">{{item.emoji}}</text>
+        <text class="label">{{item.label}}</text>
+        <text class="desc">{{item.desc}}</text>
+      </view>
+    </view>
+    <button class="btn-primary btn-confirm" bindtap="onConfirm">确认，开始使用</button>
+  </view>
+</view>

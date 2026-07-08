@@ -1,0 +1,42 @@
+/* 嘴替 ZuiTi - Deep Glass 极简暗黑玻璃 */
+page {
+  font-family: system-ui, -apple-system, sans-serif;
+  background: #050505;
+  color: #e2e8f0;
+  font-size: 28rpx;
+  line-height: 1.5;
+}
+.glass-card {
+  background: rgba(255, 255, 255, 0.05);
+  border: 1rpx solid rgba(255, 255, 255, 0.08);
+  border-radius: 24rpx;
+}
+.btn-primary {
+  background: #2563EB;
+  color: #fff;
+  border-radius: 16rpx;
+  padding: 20rpx 32rpx;
+  font-weight: 500;
+}
+.btn-primary[disabled] {
+  opacity: 0.6;
+}
+.btn-secondary {
+  background: rgba(255, 255, 255, 0.03);
+  color: #94a3b8;
+  border: 1rpx solid rgba(255, 255, 255, 0.08);
+  border-radius: 16rpx;
+  padding: 20rpx 32rpx;
+}
+.input-field {
+  border: 1rpx solid rgba(255, 255, 255, 0.08);
+  border-radius: 16rpx;
+  padding: 24rpx;
+  background: rgba(0, 0, 0, 0.3);
+  color: #e2e8f0;
+  width: 100%;
+  box-sizing: border-box;
+}
+.input-field::placeholder {
+  color: #64748b;
+}

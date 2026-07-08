@@ -1,0 +1,24 @@
+<view class="page">
+  <view class="container">
+    <view class="header">
+      <text class="title">嘴替 ZuiTi</text>
+      <text class="subtitle">听懂言外之意 · 回得恰到好处</text>
+    </view>
+    <view class="paste-area">
+      <textarea
+        class="paste-input"
+        placeholder="把领导发的短信或微信内容粘贴到这里…&#10;&#10;（或点击上传截图，OCR 识别）"
+        placeholder-class="placeholder"
+        value="{{message}}"
+        bindinput="onMessageInput"
+      />
+      <view class="btn-row">
+        <button class="btn-upload" bindtap="onUploadImage" disabled="{{ocrLoading}}">{{ocrLoading ? '识别中…' : '📸 上传截图'}}</button>
+        <button class="btn-large" bindtap="onPasteConfirm">
+          <text class="btn-icon">✨</text>
+          <text>下一步 · 确认语境与人设</text>
+        </button>
+      </view>
+    </view>
+  </view>
+</view>
